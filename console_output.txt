@@ -1,0 +1,696 @@
+-- Attaching core tidyverse packages ------------------------ tidyverse 2.0.0 --
+v dplyr     1.1.4     v readr     2.1.5
+v forcats   1.0.0     v stringr   1.5.1
+v ggplot2   3.4.4     v tibble    3.2.1
+v lubridate 1.9.3     v tidyr     1.3.1
+v purrr     1.0.2     
+-- Conflicts ------------------------------------------ tidyverse_conflicts() --
+x dplyr::filter() masks stats::filter()
+x dplyr::lag()    masks stats::lag()
+i Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Rows: 1460 Columns: 81
+-- Column specification --------------------------------------------------------
+Delimiter: ","
+chr (43): MSZoning, Street, Alley, LotShape, LandContour, Utilities, LotConf...
+dbl (38): Id, MSSubClass, LotFrontage, LotArea, OverallQual, OverallCond, Ye...
+
+i Use `spec()` to retrieve the full column specification for this data.
+i Specify the column types or set `show_col_types = FALSE` to quiet this message.
+# A tibble: 6 x 81
+     Id MSSubClass MSZoning LotFrontage LotArea Street Alley LotShape
+  <dbl>      <dbl> <chr>          <dbl>   <dbl> <chr>  <chr> <chr>   
+1     1         60 RL                65    8450 Pave   <NA>  Reg     
+2     2         20 RL                80    9600 Pave   <NA>  Reg     
+3     3         60 RL                68   11250 Pave   <NA>  IR1     
+4     4         70 RL                60    9550 Pave   <NA>  IR1     
+5     5         60 RL                84   14260 Pave   <NA>  IR1     
+6     6         50 RL                85   14115 Pave   <NA>  IR1     
+# i 73 more variables: LandContour <chr>, Utilities <chr>, LotConfig <chr>,
+#   LandSlope <chr>, Neighborhood <chr>, Condition1 <chr>, Condition2 <chr>,
+#   BldgType <chr>, HouseStyle <chr>, OverallQual <dbl>, OverallCond <dbl>,
+#   YearBuilt <dbl>, YearRemodAdd <dbl>, RoofStyle <chr>, RoofMatl <chr>,
+#   Exterior1st <chr>, Exterior2nd <chr>, MasVnrType <chr>, MasVnrArea <dbl>,
+#   ExterQual <chr>, ExterCond <chr>, Foundation <chr>, BsmtQual <chr>,
+#   BsmtCond <chr>, BsmtExposure <chr>, BsmtFinType1 <chr>, ...
+[1] 1460   81
+ [1] "Id"            "MSSubClass"    "MSZoning"      "LotFrontage"  
+ [5] "LotArea"       "Street"        "Alley"         "LotShape"     
+ [9] "LandContour"   "Utilities"     "LotConfig"     "LandSlope"    
+[13] "Neighborhood"  "Condition1"    "Condition2"    "BldgType"     
+[17] "HouseStyle"    "OverallQual"   "OverallCond"   "YearBuilt"    
+[21] "YearRemodAdd"  "RoofStyle"     "RoofMatl"      "Exterior1st"  
+[25] "Exterior2nd"   "MasVnrType"    "MasVnrArea"    "ExterQual"    
+[29] "ExterCond"     "Foundation"    "BsmtQual"      "BsmtCond"     
+[33] "BsmtExposure"  "BsmtFinType1"  "BsmtFinSF1"    "BsmtFinType2" 
+[37] "BsmtFinSF2"    "BsmtUnfSF"     "TotalBsmtSF"   "Heating"      
+[41] "HeatingQC"     "CentralAir"    "Electrical"    "1stFlrSF"     
+[45] "2ndFlrSF"      "LowQualFinSF"  "GrLivArea"     "BsmtFullBath" 
+[49] "BsmtHalfBath"  "FullBath"      "HalfBath"      "BedroomAbvGr" 
+[53] "KitchenAbvGr"  "KitchenQual"   "TotRmsAbvGrd"  "Functional"   
+[57] "Fireplaces"    "FireplaceQu"   "GarageType"    "GarageYrBlt"  
+[61] "GarageFinish"  "GarageCars"    "GarageArea"    "GarageQual"   
+[65] "GarageCond"    "PavedDrive"    "WoodDeckSF"    "OpenPorchSF"  
+[69] "EnclosedPorch" "3SsnPorch"     "ScreenPorch"   "PoolArea"     
+[73] "PoolQC"        "Fence"         "MiscFeature"   "MiscVal"      
+[77] "MoSold"        "YrSold"        "SaleType"      "SaleCondition"
+[81] "SalePrice"    
+spc_tbl_ [1,460 x 81] (S3: spec_tbl_df/tbl_df/tbl/data.frame)
+ $ Id           : num [1:1460] 1 2 3 4 5 6 7 8 9 10 ...
+ $ MSSubClass   : num [1:1460] 60 20 60 70 60 50 20 60 50 190 ...
+ $ MSZoning     : chr [1:1460] "RL" "RL" "RL" "RL" ...
+ $ LotFrontage  : num [1:1460] 65 80 68 60 84 85 75 NA 51 50 ...
+ $ LotArea      : num [1:1460] 8450 9600 11250 9550 14260 ...
+ $ Street       : chr [1:1460] "Pave" "Pave" "Pave" "Pave" ...
+ $ Alley        : chr [1:1460] NA NA NA NA ...
+ $ LotShape     : chr [1:1460] "Reg" "Reg" "IR1" "IR1" ...
+ $ LandContour  : chr [1:1460] "Lvl" "Lvl" "Lvl" "Lvl" ...
+ $ Utilities    : chr [1:1460] "AllPub" "AllPub" "AllPub" "AllPub" ...
+ $ LotConfig    : chr [1:1460] "Inside" "FR2" "Inside" "Corner" ...
+ $ LandSlope    : chr [1:1460] "Gtl" "Gtl" "Gtl" "Gtl" ...
+ $ Neighborhood : chr [1:1460] "CollgCr" "Veenker" "CollgCr" "Crawfor" ...
+ $ Condition1   : chr [1:1460] "Norm" "Feedr" "Norm" "Norm" ...
+ $ Condition2   : chr [1:1460] "Norm" "Norm" "Norm" "Norm" ...
+ $ BldgType     : chr [1:1460] "1Fam" "1Fam" "1Fam" "1Fam" ...
+ $ HouseStyle   : chr [1:1460] "2Story" "1Story" "2Story" "2Story" ...
+ $ OverallQual  : num [1:1460] 7 6 7 7 8 5 8 7 7 5 ...
+ $ OverallCond  : num [1:1460] 5 8 5 5 5 5 5 6 5 6 ...
+ $ YearBuilt    : num [1:1460] 2003 1976 2001 1915 2000 ...
+ $ YearRemodAdd : num [1:1460] 2003 1976 2002 1970 2000 ...
+ $ RoofStyle    : chr [1:1460] "Gable" "Gable" "Gable" "Gable" ...
+ $ RoofMatl     : chr [1:1460] "CompShg" "CompShg" "CompShg" "CompShg" ...
+ $ Exterior1st  : chr [1:1460] "VinylSd" "MetalSd" "VinylSd" "Wd Sdng" ...
+ $ Exterior2nd  : chr [1:1460] "VinylSd" "MetalSd" "VinylSd" "Wd Shng" ...
+ $ MasVnrType   : chr [1:1460] "BrkFace" "None" "BrkFace" "None" ...
+ $ MasVnrArea   : num [1:1460] 196 0 162 0 350 0 186 240 0 0 ...
+ $ ExterQual    : chr [1:1460] "Gd" "TA" "Gd" "TA" ...
+ $ ExterCond    : chr [1:1460] "TA" "TA" "TA" "TA" ...
+ $ Foundation   : chr [1:1460] "PConc" "CBlock" "PConc" "BrkTil" ...
+ $ BsmtQual     : chr [1:1460] "Gd" "Gd" "Gd" "TA" ...
+ $ BsmtCond     : chr [1:1460] "TA" "TA" "TA" "Gd" ...
+ $ BsmtExposure : chr [1:1460] "No" "Gd" "Mn" "No" ...
+ $ BsmtFinType1 : chr [1:1460] "GLQ" "ALQ" "GLQ" "ALQ" ...
+ $ BsmtFinSF1   : num [1:1460] 706 978 486 216 655 ...
+ $ BsmtFinType2 : chr [1:1460] "Unf" "Unf" "Unf" "Unf" ...
+ $ BsmtFinSF2   : num [1:1460] 0 0 0 0 0 0 0 32 0 0 ...
+ $ BsmtUnfSF    : num [1:1460] 150 284 434 540 490 64 317 216 952 140 ...
+ $ TotalBsmtSF  : num [1:1460] 856 1262 920 756 1145 ...
+ $ Heating      : chr [1:1460] "GasA" "GasA" "GasA" "GasA" ...
+ $ HeatingQC    : chr [1:1460] "Ex" "Ex" "Ex" "Gd" ...
+ $ CentralAir   : chr [1:1460] "Y" "Y" "Y" "Y" ...
+ $ Electrical   : chr [1:1460] "SBrkr" "SBrkr" "SBrkr" "SBrkr" ...
+ $ 1stFlrSF     : num [1:1460] 856 1262 920 961 1145 ...
+ $ 2ndFlrSF     : num [1:1460] 854 0 866 756 1053 ...
+ $ LowQualFinSF : num [1:1460] 0 0 0 0 0 0 0 0 0 0 ...
+ $ GrLivArea    : num [1:1460] 1710 1262 1786 1717 2198 ...
+ $ BsmtFullBath : num [1:1460] 1 0 1 1 1 1 1 1 0 1 ...
+ $ BsmtHalfBath : num [1:1460] 0 1 0 0 0 0 0 0 0 0 ...
+ $ FullBath     : num [1:1460] 2 2 2 1 2 1 2 2 2 1 ...
+ $ HalfBath     : num [1:1460] 1 0 1 0 1 1 0 1 0 0 ...
+ $ BedroomAbvGr : num [1:1460] 3 3 3 3 4 1 3 3 2 2 ...
+ $ KitchenAbvGr : num [1:1460] 1 1 1 1 1 1 1 1 2 2 ...
+ $ KitchenQual  : chr [1:1460] "Gd" "TA" "Gd" "Gd" ...
+ $ TotRmsAbvGrd : num [1:1460] 8 6 6 7 9 5 7 7 8 5 ...
+ $ Functional   : chr [1:1460] "Typ" "Typ" "Typ" "Typ" ...
+ $ Fireplaces   : num [1:1460] 0 1 1 1 1 0 1 2 2 2 ...
+ $ FireplaceQu  : chr [1:1460] NA "TA" "TA" "Gd" ...
+ $ GarageType   : chr [1:1460] "Attchd" "Attchd" "Attchd" "Detchd" ...
+ $ GarageYrBlt  : num [1:1460] 2003 1976 2001 1998 2000 ...
+ $ GarageFinish : chr [1:1460] "RFn" "RFn" "RFn" "Unf" ...
+ $ GarageCars   : num [1:1460] 2 2 2 3 3 2 2 2 2 1 ...
+ $ GarageArea   : num [1:1460] 548 460 608 642 836 480 636 484 468 205 ...
+ $ GarageQual   : chr [1:1460] "TA" "TA" "TA" "TA" ...
+ $ GarageCond   : chr [1:1460] "TA" "TA" "TA" "TA" ...
+ $ PavedDrive   : chr [1:1460] "Y" "Y" "Y" "Y" ...
+ $ WoodDeckSF   : num [1:1460] 0 298 0 0 192 40 255 235 90 0 ...
+ $ OpenPorchSF  : num [1:1460] 61 0 42 35 84 30 57 204 0 4 ...
+ $ EnclosedPorch: num [1:1460] 0 0 0 272 0 0 0 228 205 0 ...
+ $ 3SsnPorch    : num [1:1460] 0 0 0 0 0 320 0 0 0 0 ...
+ $ ScreenPorch  : num [1:1460] 0 0 0 0 0 0 0 0 0 0 ...
+ $ PoolArea     : num [1:1460] 0 0 0 0 0 0 0 0 0 0 ...
+ $ PoolQC       : chr [1:1460] NA NA NA NA ...
+ $ Fence        : chr [1:1460] NA NA NA NA ...
+ $ MiscFeature  : chr [1:1460] NA NA NA NA ...
+ $ MiscVal      : num [1:1460] 0 0 0 0 0 700 0 350 0 0 ...
+ $ MoSold       : num [1:1460] 2 5 9 2 12 10 8 11 4 1 ...
+ $ YrSold       : num [1:1460] 2008 2007 2008 2006 2008 ...
+ $ SaleType     : chr [1:1460] "WD" "WD" "WD" "WD" ...
+ $ SaleCondition: chr [1:1460] "Normal" "Normal" "Normal" "Abnorml" ...
+ $ SalePrice    : num [1:1460] 208500 181500 223500 140000 250000 ...
+ - attr(*, "spec")=
+  .. cols(
+  ..   Id = col_double(),
+  ..   MSSubClass = col_double(),
+  ..   MSZoning = col_character(),
+  ..   LotFrontage = col_double(),
+  ..   LotArea = col_double(),
+  ..   Street = col_character(),
+  ..   Alley = col_character(),
+  ..   LotShape = col_character(),
+  ..   LandContour = col_character(),
+  ..   Utilities = col_character(),
+  ..   LotConfig = col_character(),
+  ..   LandSlope = col_character(),
+  ..   Neighborhood = col_character(),
+  ..   Condition1 = col_character(),
+  ..   Condition2 = col_character(),
+  ..   BldgType = col_character(),
+  ..   HouseStyle = col_character(),
+  ..   OverallQual = col_double(),
+  ..   OverallCond = col_double(),
+  ..   YearBuilt = col_double(),
+  ..   YearRemodAdd = col_double(),
+  ..   RoofStyle = col_character(),
+  ..   RoofMatl = col_character(),
+  ..   Exterior1st = col_character(),
+  ..   Exterior2nd = col_character(),
+  ..   MasVnrType = col_character(),
+  ..   MasVnrArea = col_double(),
+  ..   ExterQual = col_character(),
+  ..   ExterCond = col_character(),
+  ..   Foundation = col_character(),
+  ..   BsmtQual = col_character(),
+  ..   BsmtCond = col_character(),
+  ..   BsmtExposure = col_character(),
+  ..   BsmtFinType1 = col_character(),
+  ..   BsmtFinSF1 = col_double(),
+  ..   BsmtFinType2 = col_character(),
+  ..   BsmtFinSF2 = col_double(),
+  ..   BsmtUnfSF = col_double(),
+  ..   TotalBsmtSF = col_double(),
+  ..   Heating = col_character(),
+  ..   HeatingQC = col_character(),
+  ..   CentralAir = col_character(),
+  ..   Electrical = col_character(),
+  ..   `1stFlrSF` = col_double(),
+  ..   `2ndFlrSF` = col_double(),
+  ..   LowQualFinSF = col_double(),
+  ..   GrLivArea = col_double(),
+  ..   BsmtFullBath = col_double(),
+  ..   BsmtHalfBath = col_double(),
+  ..   FullBath = col_double(),
+  ..   HalfBath = col_double(),
+  ..   BedroomAbvGr = col_double(),
+  ..   KitchenAbvGr = col_double(),
+  ..   KitchenQual = col_character(),
+  ..   TotRmsAbvGrd = col_double(),
+  ..   Functional = col_character(),
+  ..   Fireplaces = col_double(),
+  ..   FireplaceQu = col_character(),
+  ..   GarageType = col_character(),
+  ..   GarageYrBlt = col_double(),
+  ..   GarageFinish = col_character(),
+  ..   GarageCars = col_double(),
+  ..   GarageArea = col_double(),
+  ..   GarageQual = col_character(),
+  ..   GarageCond = col_character(),
+  ..   PavedDrive = col_character(),
+  ..   WoodDeckSF = col_double(),
+  ..   OpenPorchSF = col_double(),
+  ..   EnclosedPorch = col_double(),
+  ..   `3SsnPorch` = col_double(),
+  ..   ScreenPorch = col_double(),
+  ..   PoolArea = col_double(),
+  ..   PoolQC = col_character(),
+  ..   Fence = col_character(),
+  ..   MiscFeature = col_character(),
+  ..   MiscVal = col_double(),
+  ..   MoSold = col_double(),
+  ..   YrSold = col_double(),
+  ..   SaleType = col_character(),
+  ..   SaleCondition = col_character(),
+  ..   SalePrice = col_double()
+  .. )
+ - attr(*, "problems")=<externalptr> 
+       Id           MSSubClass      MSZoning          LotFrontage    
+ Min.   :   1.0   Min.   : 20.0   Length:1460        Min.   : 21.00  
+ 1st Qu.: 365.8   1st Qu.: 20.0   Class :character   1st Qu.: 59.00  
+ Median : 730.5   Median : 50.0   Mode  :character   Median : 69.00  
+ Mean   : 730.5   Mean   : 56.9                      Mean   : 70.05  
+ 3rd Qu.:1095.2   3rd Qu.: 70.0                      3rd Qu.: 80.00  
+ Max.   :1460.0   Max.   :190.0                      Max.   :313.00  
+                                                     NA's   :259     
+    LotArea          Street             Alley             LotShape        
+ Min.   :  1300   Length:1460        Length:1460        Length:1460       
+ 1st Qu.:  7554   Class :character   Class :character   Class :character  
+ Median :  9478   Mode  :character   Mode  :character   Mode  :character  
+ Mean   : 10517                                                           
+ 3rd Qu.: 11602                                                           
+ Max.   :215245                                                           
+                                                                          
+ LandContour         Utilities          LotConfig          LandSlope        
+ Length:1460        Length:1460        Length:1460        Length:1460       
+ Class :character   Class :character   Class :character   Class :character  
+ Mode  :character   Mode  :character   Mode  :character   Mode  :character  
+                                                                            
+                                                                            
+                                                                            
+                                                                            
+ Neighborhood        Condition1         Condition2          BldgType        
+ Length:1460        Length:1460        Length:1460        Length:1460       
+ Class :character   Class :character   Class :character   Class :character  
+ Mode  :character   Mode  :character   Mode  :character   Mode  :character  
+                                                                            
+                                                                            
+                                                                            
+                                                                            
+  HouseStyle         OverallQual      OverallCond      YearBuilt   
+ Length:1460        Min.   : 1.000   Min.   :1.000   Min.   :1872  
+ Class :character   1st Qu.: 5.000   1st Qu.:5.000   1st Qu.:1954  
+ Mode  :character   Median : 6.000   Median :5.000   Median :1973  
+                    Mean   : 6.099   Mean   :5.575   Mean   :1971  
+                    3rd Qu.: 7.000   3rd Qu.:6.000   3rd Qu.:2000  
+                    Max.   :10.000   Max.   :9.000   Max.   :2010  
+                                                                   
+  YearRemodAdd   RoofStyle           RoofMatl         Exterior1st       
+ Min.   :1950   Length:1460        Length:1460        Length:1460       
+ 1st Qu.:1967   Class :character   Class :character   Class :character  
+ Median :1994   Mode  :character   Mode  :character   Mode  :character  
+ Mean   :1985                                                           
+ 3rd Qu.:2004                                                           
+ Max.   :2010                                                           
+                                                                        
+ Exterior2nd         MasVnrType          MasVnrArea      ExterQual        
+ Length:1460        Length:1460        Min.   :   0.0   Length:1460       
+ Class :character   Class :character   1st Qu.:   0.0   Class :character  
+ Mode  :character   Mode  :character   Median :   0.0   Mode  :character  
+                                       Mean   : 103.7                     
+                                       3rd Qu.: 166.0                     
+                                       Max.   :1600.0                     
+                                       NA's   :8                          
+  ExterCond          Foundation          BsmtQual           BsmtCond        
+ Length:1460        Length:1460        Length:1460        Length:1460       
+ Class :character   Class :character   Class :character   Class :character  
+ Mode  :character   Mode  :character   Mode  :character   Mode  :character  
+                                                                            
+                                                                            
+                                                                            
+                                                                            
+ BsmtExposure       BsmtFinType1         BsmtFinSF1     BsmtFinType2      
+ Length:1460        Length:1460        Min.   :   0.0   Length:1460       
+ Class :character   Class :character   1st Qu.:   0.0   Class :character  
+ Mode  :character   Mode  :character   Median : 383.5   Mode  :character  
+                                       Mean   : 443.6                     
+                                       3rd Qu.: 712.2                     
+                                       Max.   :5644.0                     
+                                                                          
+   BsmtFinSF2        BsmtUnfSF       TotalBsmtSF       Heating         
+ Min.   :   0.00   Min.   :   0.0   Min.   :   0.0   Length:1460       
+ 1st Qu.:   0.00   1st Qu.: 223.0   1st Qu.: 795.8   Class :character  
+ Median :   0.00   Median : 477.5   Median : 991.5   Mode  :character  
+ Mean   :  46.55   Mean   : 567.2   Mean   :1057.4                     
+ 3rd Qu.:   0.00   3rd Qu.: 808.0   3rd Qu.:1298.2                     
+ Max.   :1474.00   Max.   :2336.0   Max.   :6110.0                     
+                                                                       
+  HeatingQC          CentralAir         Electrical           1stFlrSF   
+ Length:1460        Length:1460        Length:1460        Min.   : 334  
+ Class :character   Class :character   Class :character   1st Qu.: 882  
+ Mode  :character   Mode  :character   Mode  :character   Median :1087  
+                                                          Mean   :1163  
+                                                          3rd Qu.:1391  
+                                                          Max.   :4692  
+                                                                        
+    2ndFlrSF     LowQualFinSF       GrLivArea     BsmtFullBath   
+ Min.   :   0   Min.   :  0.000   Min.   : 334   Min.   :0.0000  
+ 1st Qu.:   0   1st Qu.:  0.000   1st Qu.:1130   1st Qu.:0.0000  
+ Median :   0   Median :  0.000   Median :1464   Median :0.0000  
+ Mean   : 347   Mean   :  5.845   Mean   :1515   Mean   :0.4253  
+ 3rd Qu.: 728   3rd Qu.:  0.000   3rd Qu.:1777   3rd Qu.:1.0000  
+ Max.   :2065   Max.   :572.000   Max.   :5642   Max.   :3.0000  
+                                                                 
+  BsmtHalfBath        FullBath        HalfBath       BedroomAbvGr  
+ Min.   :0.00000   Min.   :0.000   Min.   :0.0000   Min.   :0.000  
+ 1st Qu.:0.00000   1st Qu.:1.000   1st Qu.:0.0000   1st Qu.:2.000  
+ Median :0.00000   Median :2.000   Median :0.0000   Median :3.000  
+ Mean   :0.05753   Mean   :1.565   Mean   :0.3829   Mean   :2.866  
+ 3rd Qu.:0.00000   3rd Qu.:2.000   3rd Qu.:1.0000   3rd Qu.:3.000  
+ Max.   :2.00000   Max.   :3.000   Max.   :2.0000   Max.   :8.000  
+                                                                   
+  KitchenAbvGr   KitchenQual         TotRmsAbvGrd     Functional       
+ Min.   :0.000   Length:1460        Min.   : 2.000   Length:1460       
+ 1st Qu.:1.000   Class :character   1st Qu.: 5.000   Class :character  
+ Median :1.000   Mode  :character   Median : 6.000   Mode  :character  
+ Mean   :1.047                      Mean   : 6.518                     
+ 3rd Qu.:1.000                      3rd Qu.: 7.000                     
+ Max.   :3.000                      Max.   :14.000                     
+                                                                       
+   Fireplaces    FireplaceQu         GarageType         GarageYrBlt  
+ Min.   :0.000   Length:1460        Length:1460        Min.   :1900  
+ 1st Qu.:0.000   Class :character   Class :character   1st Qu.:1961  
+ Median :1.000   Mode  :character   Mode  :character   Median :1980  
+ Mean   :0.613                                         Mean   :1979  
+ 3rd Qu.:1.000                                         3rd Qu.:2002  
+ Max.   :3.000                                         Max.   :2010  
+                                                       NA's   :81    
+ GarageFinish         GarageCars      GarageArea      GarageQual       
+ Length:1460        Min.   :0.000   Min.   :   0.0   Length:1460       
+ Class :character   1st Qu.:1.000   1st Qu.: 334.5   Class :character  
+ Mode  :character   Median :2.000   Median : 480.0   Mode  :character  
+                    Mean   :1.767   Mean   : 473.0                     
+                    3rd Qu.:2.000   3rd Qu.: 576.0                     
+                    Max.   :4.000   Max.   :1418.0                     
+                                                                       
+  GarageCond         PavedDrive          WoodDeckSF      OpenPorchSF    
+ Length:1460        Length:1460        Min.   :  0.00   Min.   :  0.00  
+ Class :character   Class :character   1st Qu.:  0.00   1st Qu.:  0.00  
+ Mode  :character   Mode  :character   Median :  0.00   Median : 25.00  
+                                       Mean   : 94.24   Mean   : 46.66  
+                                       3rd Qu.:168.00   3rd Qu.: 68.00  
+                                       Max.   :857.00   Max.   :547.00  
+                                                                        
+ EnclosedPorch      3SsnPorch       ScreenPorch        PoolArea      
+ Min.   :  0.00   Min.   :  0.00   Min.   :  0.00   Min.   :  0.000  
+ 1st Qu.:  0.00   1st Qu.:  0.00   1st Qu.:  0.00   1st Qu.:  0.000  
+ Median :  0.00   Median :  0.00   Median :  0.00   Median :  0.000  
+ Mean   : 21.95   Mean   :  3.41   Mean   : 15.06   Mean   :  2.759  
+ 3rd Qu.:  0.00   3rd Qu.:  0.00   3rd Qu.:  0.00   3rd Qu.:  0.000  
+ Max.   :552.00   Max.   :508.00   Max.   :480.00   Max.   :738.000  
+                                                                     
+    PoolQC             Fence           MiscFeature           MiscVal        
+ Length:1460        Length:1460        Length:1460        Min.   :    0.00  
+ Class :character   Class :character   Class :character   1st Qu.:    0.00  
+ Mode  :character   Mode  :character   Mode  :character   Median :    0.00  
+                                                          Mean   :   43.49  
+                                                          3rd Qu.:    0.00  
+                                                          Max.   :15500.00  
+                                                                            
+     MoSold           YrSold       SaleType         SaleCondition     
+ Min.   : 1.000   Min.   :2006   Length:1460        Length:1460       
+ 1st Qu.: 5.000   1st Qu.:2007   Class :character   Class :character  
+ Median : 6.000   Median :2008   Mode  :character   Mode  :character  
+ Mean   : 6.322   Mean   :2008                                        
+ 3rd Qu.: 8.000   3rd Qu.:2009                                        
+ Max.   :12.000   Max.   :2010                                        
+                                                                      
+   SalePrice     
+ Min.   : 34900  
+ 1st Qu.:129975  
+ Median :163000  
+ Mean   :180921  
+ 3rd Qu.:214000  
+ Max.   :755000  
+                 
+      PoolQC  MiscFeature        Alley        Fence  FireplaceQu  LotFrontage 
+        1453         1406         1369         1179          690          259 
+  GarageType  GarageYrBlt GarageFinish   GarageQual   GarageCond BsmtExposure 
+          81           81           81           81           81           38 
+BsmtFinType2     BsmtQual     BsmtCond BsmtFinType1   MasVnrType   MasVnrArea 
+          38           37           37           37            8            8 
+  Electrical 
+           1 
+[1] 180921.2
+[1] 163000
+[1] 755000
+# A tibble: 1 x 5
+     Id SalePrice GrLivArea OverallQual Neighborhood
+  <dbl>     <dbl>     <dbl>       <dbl> <chr>       
+1   692    755000      4316          10 NoRidge     
+[1] 1515.464
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+[1] 0.7086245
+[1] 0.7909816
+# A tibble: 25 x 3
+   Neighborhood     n median_price
+   <chr>        <int>        <dbl>
+ 1 NridgHt         77       315000
+ 2 NoRidge         41       301500
+ 3 StoneBr         25       278000
+ 4 Timber          38       228475
+ 5 Somerst         86       225500
+ 6 Veenker         11       218000
+ 7 Crawfor         51       200624
+ 8 ClearCr         28       200250
+ 9 CollgCr        150       197200
+10 Blmngtn         17       191000
+11 NWAmes          73       182900
+12 Gilbert         79       181000
+13 SawyerW         59       179900
+14 Mitchel         49       153500
+15 NPkVill          9       146000
+16 NAmes          225       140000
+17 SWISU           25       139500
+18 Blueste          2       137500
+19 Sawyer          74       135000
+20 BrkSide         58       124300
+21 Edwards        100       121750
+22 OldTown        113       119000
+23 BrDale          16       106000
+24 IDOTRR          37       103000
+25 MeadowV         17        88000
+   GrLivArea  OverallQual   GarageCars  TotalBsmtSF    YearBuilt Neighborhood 
+           0            0            0            0            0            0 
+  HouseStyle  KitchenQual    SalePrice 
+           0            0            0 
+[1] 1460    9
+tibble [1,460 x 9] (S3: tbl_df/tbl/data.frame)
+ $ GrLivArea   : num [1:1460] 1710 1262 1786 1717 2198 ...
+ $ OverallQual : num [1:1460] 7 6 7 7 8 5 8 7 7 5 ...
+ $ GarageCars  : num [1:1460] 2 2 2 3 3 2 2 2 2 1 ...
+ $ TotalBsmtSF : num [1:1460] 856 1262 920 756 1145 ...
+ $ YearBuilt   : num [1:1460] 2003 1976 2001 1915 2000 ...
+ $ Neighborhood: Factor w/ 25 levels "Blmngtn","Blueste",..: 6 25 6 7 16 12 22 15 18 4 ...
+ $ HouseStyle  : Factor w/ 8 levels "1.5Fin","1.5Unf",..: 6 3 6 6 6 1 3 6 1 2 ...
+ $ KitchenQual : Factor w/ 4 levels "Ex","Fa","Gd",..: 3 4 3 3 3 4 3 4 4 4 ...
+ $ SalePrice   : num [1:1460] 208500 181500 223500 140000 250000 ...
+
+Call:
+lm(formula = SalePrice ~ GrLivArea + OverallQual + GarageCars + 
+    TotalBsmtSF + YearBuilt + Neighborhood + HouseStyle + KitchenQual, 
+    data = finaldata)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-388151  -14872     864   13479  238106 
+
+Coefficients:
+                      Estimate Std. Error t value Pr(>|t|)    
+(Intercept)         -3.487e+05  1.356e+05  -2.571 0.010240 *  
+GrLivArea            5.626e+01  3.394e+00  16.578  < 2e-16 ***
+OverallQual          1.359e+04  1.190e+03  11.423  < 2e-16 ***
+GarageCars           1.107e+04  1.667e+03   6.640 4.46e-11 ***
+TotalBsmtSF          1.069e+01  3.412e+00   3.133 0.001766 ** 
+YearBuilt            1.772e+02  6.852e+01   2.587 0.009782 ** 
+NeighborhoodBlueste  1.059e+03  2.520e+04   0.042 0.966477    
+NeighborhoodBrDale  -2.320e+03  1.231e+04  -0.188 0.850569    
+NeighborhoodBrkSide  1.973e+04  1.048e+04   1.882 0.060056 .  
+NeighborhoodClearCr  3.942e+04  1.071e+04   3.679 0.000243 ***
+NeighborhoodCollgCr  2.150e+04  8.627e+03   2.492 0.012820 *  
+NeighborhoodCrawfor  4.359e+04  1.022e+04   4.264 2.14e-05 ***
+NeighborhoodEdwards  3.725e+03  9.513e+03   0.392 0.695451    
+NeighborhoodGilbert  2.060e+04  9.197e+03   2.240 0.025235 *  
+NeighborhoodIDOTRR   6.237e+03  1.109e+04   0.563 0.573798    
+NeighborhoodMeadowV  2.223e+03  1.229e+04   0.181 0.856448    
+NeighborhoodMitchel  1.296e+04  9.727e+03   1.333 0.182848    
+NeighborhoodNAmes    1.254e+04  9.031e+03   1.389 0.165143    
+NeighborhoodNPkVill  4.053e+03  1.407e+04   0.288 0.773295    
+NeighborhoodNWAmes   1.183e+04  9.343e+03   1.266 0.205677    
+NeighborhoodNoRidge  7.767e+04  9.952e+03   7.804 1.15e-14 ***
+NeighborhoodNridgHt  5.811e+04  9.169e+03   6.337 3.13e-10 ***
+NeighborhoodOldTown  9.441e+02  1.017e+04   0.093 0.926066    
+NeighborhoodSWISU    5.863e+03  1.192e+04   0.492 0.622941    
+NeighborhoodSawyer   1.428e+04  9.575e+03   1.491 0.136108    
+NeighborhoodSawyerW  1.598e+04  9.359e+03   1.707 0.087975 .  
+NeighborhoodSomerst  2.832e+04  8.968e+03   3.158 0.001622 ** 
+NeighborhoodStoneBr  6.639e+04  1.061e+04   6.256 5.22e-10 ***
+NeighborhoodTimber   3.428e+04  9.834e+03   3.486 0.000505 ***
+NeighborhoodVeenker  4.953e+04  1.306e+04   3.793 0.000155 ***
+HouseStyle1.5Unf     3.255e+03  9.668e+03   0.337 0.736396    
+HouseStyle1Story     1.168e+04  3.836e+03   3.045 0.002368 ** 
+HouseStyle2.5Fin    -9.266e+03  1.310e+04  -0.707 0.479476    
+HouseStyle2.5Unf    -1.183e+04  1.074e+04  -1.102 0.270570    
+HouseStyle2Story    -3.529e+03  3.701e+03  -0.954 0.340440    
+HouseStyleSFoyer     1.632e+04  6.887e+03   2.370 0.017911 *  
+HouseStyleSLvl       9.740e+03  5.398e+03   1.804 0.071374 .  
+KitchenQualFa       -5.351e+04  7.493e+03  -7.142 1.46e-12 ***
+KitchenQualGd       -4.417e+04  4.183e+03 -10.559  < 2e-16 ***
+KitchenQualTA       -5.110e+04  4.751e+03 -10.755  < 2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 33370 on 1420 degrees of freedom
+Multiple R-squared:  0.8283,	Adjusted R-squared:  0.8236 
+F-statistic: 175.7 on 39 and 1420 DF,  p-value: < 2.2e-16
+
+        (Intercept)           GrLivArea         OverallQual          GarageCars 
+      -348739.05445            56.25938         13591.44049         11068.07524 
+        TotalBsmtSF           YearBuilt NeighborhoodBlueste  NeighborhoodBrDale 
+           10.68942           177.24885          1059.35692         -2320.06459 
+NeighborhoodBrkSide NeighborhoodClearCr NeighborhoodCollgCr NeighborhoodCrawfor 
+        19726.07118         39416.24041         21498.21866         43590.21608 
+NeighborhoodEdwards NeighborhoodGilbert  NeighborhoodIDOTRR NeighborhoodMeadowV 
+         3724.66632         20603.24769          6236.71327          2223.45785 
+NeighborhoodMitchel   NeighborhoodNAmes NeighborhoodNPkVill  NeighborhoodNWAmes 
+        12962.52071         12541.49469          4052.80218         11830.01027 
+NeighborhoodNoRidge NeighborhoodNridgHt NeighborhoodOldTown   NeighborhoodSWISU 
+        77668.44092         58105.82260           944.14249          5862.77677 
+ NeighborhoodSawyer NeighborhoodSawyerW NeighborhoodSomerst NeighborhoodStoneBr 
+        14278.84894         15978.81371         28319.78670         66389.75290 
+ NeighborhoodTimber NeighborhoodVeenker    HouseStyle1.5Unf    HouseStyle1Story 
+        34280.09394         49532.54604          3255.34226         11682.65686 
+   HouseStyle2.5Fin    HouseStyle2.5Unf    HouseStyle2Story    HouseStyleSFoyer 
+        -9266.38287        -11832.88092         -3528.92081         16324.61974 
+     HouseStyleSLvl       KitchenQualFa       KitchenQualGd       KitchenQualTA 
+         9740.33523        -53513.19747        -44169.98848        -51095.28152 
+null device 
+          1 
+[1] 81
+      1299        524        692        186       1183 
+0.96931696 0.14410383 0.06646355 0.06635854 0.06095078 
+# A tibble: 5 x 4
+  SalePrice GrLivArea OverallQual Neighborhood
+      <dbl>     <dbl>       <dbl> <fct>       
+1    160000      5642          10 Edwards     
+2    184750      4676          10 Edwards     
+3    755000      4316          10 NoRidge     
+4    475000      3608          10 OldTown     
+5    745000      4476          10 NoRidge     
+null device 
+          1 
+
+	Shapiro-Wilk normality test
+
+data:  resid(model2)
+W = 0.82761, p-value < 2.2e-16
+
+
+Call:
+lm(formula = SalePrice ~ GrLivArea + OverallQual + GarageCars + 
+    TotalBsmtSF + YearBuilt, data = finaldata)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-476135  -20008   -2706   16431  285876 
+
+Coefficients:
+              Estimate Std. Error t value Pr(>|t|)    
+(Intercept) -6.720e+05  8.485e+04  -7.920 4.69e-15 ***
+GrLivArea    5.083e+01  2.564e+00  19.825  < 2e-16 ***
+OverallQual  2.039e+04  1.156e+03  17.633  < 2e-16 ***
+GarageCars   1.451e+04  1.824e+03   7.957 3.52e-15 ***
+TotalBsmtSF  2.998e+01  2.821e+00  10.628  < 2e-16 ***
+YearBuilt    3.014e+02  4.459e+01   6.760 1.99e-11 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 38330 on 1454 degrees of freedom
+Multiple R-squared:  0.768,	Adjusted R-squared:  0.7672 
+F-statistic: 962.4 on 5 and 1454 DF,  p-value: < 2.2e-16
+
+# A tibble: 2 x 5
+  model                                r2 adj_r2    aic    bic
+  <chr>                             <dbl>  <dbl>  <dbl>  <dbl>
+1 Model 1 (numerical only)          0.768  0.767 34969. 35006.
+2 Model 2 (numerical + categorical) 0.828  0.824 34597. 34814.
+  (Intercept)     GrLivArea   OverallQual    GarageCars   TotalBsmtSF 
+-672030.53249      50.83151   20391.14093   14510.00330      29.97788 
+    YearBuilt 
+    301.43341 
+Analysis of Variance Table
+
+Model 1: SalePrice ~ GrLivArea + OverallQual + GarageCars + TotalBsmtSF + 
+    YearBuilt
+Model 2: SalePrice ~ GrLivArea + OverallQual + GarageCars + TotalBsmtSF + 
+    YearBuilt + Neighborhood + HouseStyle + KitchenQual
+  Res.Df        RSS Df  Sum of Sq      F    Pr(>F)    
+1   1454 2.1366e+12                                   
+2   1420 1.5810e+12 34 5.5563e+11 14.678 < 2.2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+null device 
+          1 
+
+Call:
+lm(formula = SalePrice ~ GrLivArea + OverallQual + GarageCars + 
+    TotalBsmtSF + YearBuilt + Neighborhood + HouseStyle + KitchenQual, 
+    data = finaldata)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-388151  -14872     864   13479  238106 
+
+Coefficients:
+                      Estimate Std. Error t value Pr(>|t|)    
+(Intercept)         -3.487e+05  1.356e+05  -2.571 0.010240 *  
+GrLivArea            5.626e+01  3.394e+00  16.578  < 2e-16 ***
+OverallQual          1.359e+04  1.190e+03  11.423  < 2e-16 ***
+GarageCars           1.107e+04  1.667e+03   6.640 4.46e-11 ***
+TotalBsmtSF          1.069e+01  3.412e+00   3.133 0.001766 ** 
+YearBuilt            1.772e+02  6.852e+01   2.587 0.009782 ** 
+NeighborhoodBlueste  1.059e+03  2.520e+04   0.042 0.966477    
+NeighborhoodBrDale  -2.320e+03  1.231e+04  -0.188 0.850569    
+NeighborhoodBrkSide  1.973e+04  1.048e+04   1.882 0.060056 .  
+NeighborhoodClearCr  3.942e+04  1.071e+04   3.679 0.000243 ***
+NeighborhoodCollgCr  2.150e+04  8.627e+03   2.492 0.012820 *  
+NeighborhoodCrawfor  4.359e+04  1.022e+04   4.264 2.14e-05 ***
+NeighborhoodEdwards  3.725e+03  9.513e+03   0.392 0.695451    
+NeighborhoodGilbert  2.060e+04  9.197e+03   2.240 0.025235 *  
+NeighborhoodIDOTRR   6.237e+03  1.109e+04   0.563 0.573798    
+NeighborhoodMeadowV  2.223e+03  1.229e+04   0.181 0.856448    
+NeighborhoodMitchel  1.296e+04  9.727e+03   1.333 0.182848    
+NeighborhoodNAmes    1.254e+04  9.031e+03   1.389 0.165143    
+NeighborhoodNPkVill  4.053e+03  1.407e+04   0.288 0.773295    
+NeighborhoodNWAmes   1.183e+04  9.343e+03   1.266 0.205677    
+NeighborhoodNoRidge  7.767e+04  9.952e+03   7.804 1.15e-14 ***
+NeighborhoodNridgHt  5.811e+04  9.169e+03   6.337 3.13e-10 ***
+NeighborhoodOldTown  9.441e+02  1.017e+04   0.093 0.926066    
+NeighborhoodSWISU    5.863e+03  1.192e+04   0.492 0.622941    
+NeighborhoodSawyer   1.428e+04  9.575e+03   1.491 0.136108    
+NeighborhoodSawyerW  1.598e+04  9.359e+03   1.707 0.087975 .  
+NeighborhoodSomerst  2.832e+04  8.968e+03   3.158 0.001622 ** 
+NeighborhoodStoneBr  6.639e+04  1.061e+04   6.256 5.22e-10 ***
+NeighborhoodTimber   3.428e+04  9.834e+03   3.486 0.000505 ***
+NeighborhoodVeenker  4.953e+04  1.306e+04   3.793 0.000155 ***
+HouseStyle1.5Unf     3.255e+03  9.668e+03   0.337 0.736396    
+HouseStyle1Story     1.168e+04  3.836e+03   3.045 0.002368 ** 
+HouseStyle2.5Fin    -9.266e+03  1.310e+04  -0.707 0.479476    
+HouseStyle2.5Unf    -1.183e+04  1.074e+04  -1.102 0.270570    
+HouseStyle2Story    -3.529e+03  3.701e+03  -0.954 0.340440    
+HouseStyleSFoyer     1.632e+04  6.887e+03   2.370 0.017911 *  
+HouseStyleSLvl       9.740e+03  5.398e+03   1.804 0.071374 .  
+KitchenQualFa       -5.351e+04  7.493e+03  -7.142 1.46e-12 ***
+KitchenQualGd       -4.417e+04  4.183e+03 -10.559  < 2e-16 ***
+KitchenQualTA       -5.110e+04  4.751e+03 -10.755  < 2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 33370 on 1420 degrees of freedom
+Multiple R-squared:  0.8283,	Adjusted R-squared:  0.8236 
+F-statistic: 175.7 on 39 and 1420 DF,  p-value: < 2.2e-16
+
+ [1] "(Intercept)"         "GrLivArea"           "OverallQual"        
+ [4] "GarageCars"          "TotalBsmtSF"         "YearBuilt"          
+ [7] "NeighborhoodClearCr" "NeighborhoodCollgCr" "NeighborhoodCrawfor"
+[10] "NeighborhoodGilbert" "NeighborhoodNoRidge" "NeighborhoodNridgHt"
+[13] "NeighborhoodSomerst" "NeighborhoodStoneBr" "NeighborhoodTimber" 
+[16] "NeighborhoodVeenker" "HouseStyle1Story"    "HouseStyleSFoyer"   
+[19] "KitchenQualFa"       "KitchenQualGd"       "KitchenQualTA"      
+ [1] "NeighborhoodBlueste" "NeighborhoodBrDale"  "NeighborhoodBrkSide"
+ [4] "NeighborhoodEdwards" "NeighborhoodIDOTRR"  "NeighborhoodMeadowV"
+ [7] "NeighborhoodMitchel" "NeighborhoodNAmes"   "NeighborhoodNPkVill"
+[10] "NeighborhoodNWAmes"  "NeighborhoodOldTown" "NeighborhoodSWISU"  
+[13] "NeighborhoodSawyer"  "NeighborhoodSawyerW" "HouseStyle1.5Unf"   
+[16] "HouseStyle2.5Fin"    "HouseStyle2.5Unf"    "HouseStyle2Story"   
+[19] "HouseStyleSLvl"     
+[1] "Blmngtn"
+[1] "Ex"
+[1] "1.5Fin"
+[1] 1168
+[1] 292
+# A tibble: 10 x 2
+   SalePrice predicted
+       <dbl>     <dbl>
+ 1    223500   205926.
+ 2    279500   222139.
+ 3    157000   148090.
+ 4    139400   134156.
+ 5    230000   243678.
+ 6    134800   128189.
+ 7     68500    73442.
+ 8    144000   135910.
+ 9    239686   224446.
+10    127000   117944.
+[1] 29758.38
+[1] 20315.95
+[1] 181274.5
+[1] 0.164162
+[1] 0.8648603
